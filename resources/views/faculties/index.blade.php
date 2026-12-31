@@ -5,7 +5,9 @@
 @section('content')
 <div class="d-flex justify-content-between align-items-center mb-3">
     <h1 class="h3 mb-0">Faculty Members</h1>
-    <a href="{{ route('faculties.create') }}" class="btn btn-primary">+ Add Faculty</a>
+    @can('create', \App\Models\Faculty::class)
+        <a href="{{ route('faculties.create') }}" class="btn btn-primary">+ Add Faculty</a>
+    @endcan
 </div>
 
 <form method="GET" class="row g-2 mb-3">
@@ -33,13 +35,17 @@
                 <td>{{ $faculty->designation }}</td>
                 <td class="text-center">{{ $faculty->publications_count }}</td>
                 <td class="text-end">
+                    @can('update', $faculty)
                     <a href="{{ route('faculties.edit', $faculty) }}" class="btn btn-sm btn-outline-secondary">Edit</a>
+                    @endcan
+                    @can('delete', $faculty)
                     <form action="{{ route('faculties.destroy', $faculty) }}" method="POST" class="d-inline"
-                          onsubmit="return confirm('Delete this faculty member and all their publications?');">
+                          onsubmit="return confirm('Delete this faculty member and their login?');">
                         @csrf
                         @method('DELETE')
                         <button class="btn btn-sm btn-outline-danger">Delete</button>
                     </form>
+                    @endcan
                 </td>
             </tr>
         @empty

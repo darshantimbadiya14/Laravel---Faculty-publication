@@ -1,6 +1,6 @@
 @extends('layouts.guest')
 
-@section('title', 'Login - Certification Portal')
+@section('title', 'Login - Faculty Publications')
 
 @section('content')
     <div class="card">
@@ -32,16 +32,17 @@
                 <button class="btn btn-primary w-100" type="submit">Login</button>
             </form>
 
+            @env('local')
             <hr>
             <div class="small text-muted">
                 <strong>Demo logins</strong> (password: <code>password</code>)
-                <ul class="mb-2 mt-1 ps-3">
+                <ul class="mb-0 mt-1 ps-3">
                     <li>Admin: admin@example.com</li>
                     <li>Staff: staff@example.com</li>
-                    <li>Employee: rahul@example.com</li>
+                    <li>Faculty: asha.mehta@example.edu</li>
                 </ul>
-                <a href="{{ route('verify.index') }}"><i class="bi bi-qr-code-scan"></i> Verify a certificate (no login needed)</a>
             </div>
+            @endenv
         </div>
     </div>
 @endsection

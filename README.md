@@ -9,4 +9,4 @@ Module files for the PHP-Laravel project. Copy them over a fresh Laravel 12 proj
 5. php artisan serve   ->  http://127.0.0.1:8000
 
 Run the optional tests with: php artisan test
-Note: the listing page uses MySQL's YEAR() function, so use MySQL/MariaDB (not SQLite) for the browser.
+Works with MySQL, MariaDB and SQLite. Demo logins are created by the seeder (see DatabaseSeeder.php).

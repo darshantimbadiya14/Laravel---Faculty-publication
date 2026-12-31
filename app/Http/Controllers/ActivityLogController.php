@@ -23,10 +23,10 @@ class ActivityLogController extends Controller
             ->withQueryString();
 
         return view('logs.index', [
-            'logs'         => $logs,
-            'users'        => User::orderBy('name')->get(['id', 'name']),
-            'subjectTypes' => ['Certification', 'Employee', 'Category', 'CertificateRenewal'],
-            'actions'      => ['created', 'updated', 'deleted', 'restored', 'force_deleted'],
+            'logs' => $logs,
+            'users' => User::orderBy('name')->get(['id', 'name']),
+            'subjectTypes' => ['Publication', 'Faculty', 'Certification', 'Employee', 'Category', 'CertificateRenewal'],
+            'actions' => ['created', 'updated', 'deleted', 'restored', 'force_deleted'],
         ]);
     }
 }

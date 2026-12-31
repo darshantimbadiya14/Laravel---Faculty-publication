@@ -10,7 +10,11 @@ class FacultyRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        return true;
+        $faculty = $this->route('faculty');
+
+        return $faculty
+            ? $this->user()->can('update', $faculty)
+            : $this->user()->can('create', Faculty::class);
     }
 
     public function rules(): array
@@ -29,7 +33,7 @@ class FacultyRequest extends FormRequest
             ],
             'department' => ['required', Rule::in(Faculty::DEPARTMENTS)],
             'designation' => ['required', Rule::in(Faculty::DESIGNATIONS)],
-            'phone' => ['nullable', 'digits:10'],
+            'phone' => ['nullable', 'regex:/^[6-9]\d{9}$/'],
         ];
     }
 
@@ -39,7 +43,7 @@ class FacultyRequest extends FormRequest
             'employee_code.unique' => 'This employee code is already registered.',
             'name.regex' => 'The name may contain only letters, spaces, dots, hyphens and apostrophes.',
             'email.unique' => 'A faculty member with this e-mail address already exists.',
-            'phone.digits' => 'The phone number must be exactly 10 digits.',
+            'phone.regex' => 'Enter a valid 10-digit mobile number starting with 6, 7, 8 or 9.',
         ];
     }
 }

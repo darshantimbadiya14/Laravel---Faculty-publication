@@ -3,12 +3,21 @@
 namespace Tests\Feature;
 
 use App\Models\Faculty;
+use App\Models\Publication;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class PublicationTest extends TestCase
 {
     use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $this->actingAs(User::factory()->staff()->create());
+    }
 
     private function faculty(): Faculty
     {
@@ -39,7 +48,7 @@ class PublicationTest extends TestCase
         $faculty = $this->faculty();
 
         $this->post(route('publications.store'), $this->data($faculty))
-            ->assertRedirect(route('publications.index'));
+            ->assertRedirect(route('publications.show', Publication::sole()));
 
         $this->assertDatabaseHas('publications', [
             'title' => 'Web Application Security in Academic Portals',

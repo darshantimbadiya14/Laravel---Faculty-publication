@@ -3,23 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>@yield('title', 'Certification Portal')</title>
+    <title>@yield('title', 'Faculty Publications')</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-    <style>
-        body { background: linear-gradient(135deg, #1e293b 0%, #334155 100%); min-height: 100vh; }
-        .card { border: 0; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
-    </style>
+    @include('partials.theme')
 </head>
 <body class="d-flex align-items-center">
     <div class="container py-4">
-        <div class="text-center text-white mb-4">
-            <i class="bi bi-patch-check-fill text-warning fs-1"></i>
-            <h3 class="mt-2 mb-0">Certification Management Portal</h3>
+        <div class="position-absolute top-0 end-0 p-3">@include('partials.theme-toggle')</div>
+        <div class="text-center mb-4">
+            <span class="stat-icon"><i class="bi bi-journal-bookmark-fill"></i></span>
+            <h3 class="fw-bold mb-0">Faculty Publication Management</h3>
         </div>
 
         <div class="row justify-content-center">
-            <div class="col-lg-6 col-md-8">
+            <div class="col-lg-5 col-md-8">
                 @yield('content')
             </div>
         </div>

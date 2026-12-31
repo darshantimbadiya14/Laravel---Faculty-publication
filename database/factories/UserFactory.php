@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Models\Faculty;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Hash;
@@ -41,5 +42,20 @@ class UserFactory extends Factory
         return $this->state(fn (array $attributes) => [
             'email_verified_at' => null,
         ]);
+    }
+
+    public function admin(): static
+    {
+        return $this->state(['role' => 'admin']);
+    }
+
+    public function staff(): static
+    {
+        return $this->state(['role' => 'staff']);
+    }
+
+    public function forFaculty(Faculty $faculty): static
+    {
+        return $this->state(['role' => 'faculty', 'faculty_id' => $faculty->id]);
     }
 }
